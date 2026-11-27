@@ -4,11 +4,15 @@ import {
   LEGAL_ENTITY,
   SITE_URL,
 } from "../../../constants/legal";
+import { PAGES } from "../../../seo/pages";
 import LegalPage, { Section, legalStyles as s } from "../LegalPage";
 
 export default function Terms() {
   return (
-    <LegalPage title="Terms of Service">
+    <LegalPage
+      title="Terms of Service"
+      page={PAGES.terms}
+    >
       <p>
         These terms are an agreement between you and {LEGAL_ENTITY} ("Nakka",
         "we", "us") for your use of the website at {SITE_URL} and the Nakka

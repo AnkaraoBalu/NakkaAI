@@ -1,18 +1,21 @@
 import { useEffect, type ReactNode } from "react";
 import { LEGAL_EFFECTIVE_DATE } from "../../../constants/legal";
+import { setPageMeta } from "../../../seo/pageMeta";
+import type { PublicPage } from "../../../seo/pages";
 import { legalStyles, styles } from "./LegalPage.style";
 
 interface LegalPageProps {
   title: string;
+  page: PublicPage;
   children: ReactNode;
 }
 
 // Shared frame for the Privacy Policy and Terms of Service.
-export default function LegalPage({ title, children }: LegalPageProps) {
+export default function LegalPage({ title, page, children }: LegalPageProps) {
   useEffect(() => {
-    document.title = `${title} | Nakka`;
+    setPageMeta(page);
     window.scrollTo({ top: 0 });
-  }, [title]);
+  }, [page]);
 
   return (
     <article className={styles.root}>

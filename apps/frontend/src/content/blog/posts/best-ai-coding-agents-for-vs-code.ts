@@ -1,0 +1,52 @@
+import type { BlogPost } from "../../types";
+
+export const bestAgents: BlogPost = {
+  slug: "best-ai-coding-agents-for-vs-code",
+  title: "How to Choose an AI Coding Agent for VS Code",
+  description:
+    "The questions that actually decide which AI coding tool fits you: extension or editor, suggestions or agent, model choice, your own keys, local models, cost and privacy.",
+  category: "ai-coding-tools",
+  author: "Nakka Team",
+  published: "2026-11-27",
+  updated: "2026-11-28",
+  blocks: [
+    { type: "p", text: "There are now many AI coding tools, and their feature lists look almost identical. \"Understands your codebase.\" \"Writes and edits code.\" \"Runs commands.\" Comparing checklists will not help you choose. Comparing how each tool fits the way you work will." },
+    { type: "p", text: "This guide gives you six questions to answer about yourself first. Once you know your answers, the right tool is usually obvious. We build Nakka, so we say where it fits at the end, but the questions apply to any tool." },
+    { type: "h2", text: "1. Extension or separate editor?" },
+    { type: "p", text: "Some tools are extensions that install into the VS Code you already use. Others are separate editors, often built on a fork of VS Code." },
+    { type: "ul", items: [
+      "**Extension:** your settings, other extensions and keybindings stay as they are, and you get official VS Code updates. You usually get a less deeply integrated experience.",
+      "**Separate editor:** AI can be woven deeper into the interface. You switch apps, re-check that your extensions work, and depend on the fork keeping up with VS Code.",
+    ] },
+    { type: "p", text: "If you have years of VS Code customisation, or your team standardises on it, an extension is the lower-friction path. See how this plays out in [Nakka vs Cursor](/alternatives/cursor)." },
+    { type: "h2", text: "2. Suggestions or an agent?" },
+    { type: "p", text: "Inline completion predicts the next few lines while you type. It is fast, always on, and great for boilerplate. An agent takes a whole task — \"add input validation to this form and write tests\" — searches your code, edits several files and runs commands to check its work." },
+    { type: "p", text: "They solve different problems, and many developers use both. Ask yourself: do you mostly want to type faster, or hand off whole chunks of work? See [Nakka vs GitHub Copilot](/alternatives/github-copilot) for one example of this trade-off." },
+    { type: "h2", text: "3. Which models, and who chooses?" },
+    { type: "p", text: "Models improve quickly, and each family has strengths. A tool tied to one model gives you what that model does well and nothing else. A tool that supports several providers lets you pick per task: a fast model for small edits, a deeper-reasoning model for hard bugs." },
+    { type: "p", text: "Check whether the tool lets you choose, and whether it supports the providers you already trust, such as [Claude](/integrations/claude) or [OpenAI](/integrations/openai). Read [how to choose a model for coding](/blog/choosing-an-ai-model-for-coding) for a method." },
+    { type: "h2", text: "4. Bring your own key, or run locally?" },
+    { type: "p", text: "If you already pay a model provider, [bring-your-own-key](/byok) means you do not pay twice and your usage stays visible in your provider's dashboard. If your code must not leave your machine, look for [local model support](/local-ai) through tools like Ollama." },
+    { type: "h2", text: "5. What does it really cost?" },
+    { type: "p", text: "Look past the headline price at three things: what the free tier lets you try, what the paid allowance really covers, and the currency you are billed in. For developers in India, local-currency pricing avoids card conversion fees and surprises. More on this in [how to keep AI coding costs down](/blog/how-to-keep-ai-coding-costs-down)." },
+    { type: "h2", text: "6. What happens to your code?" },
+    { type: "p", text: "Read the privacy policy before you point any tool at private code. Look for whether prompts and files are stored, which third-party model providers receive them, and what controls you have. If the answers are vague, treat that as an answer." },
+    { type: "h2", text: "A quick checklist" },
+    { type: "ul", items: [
+      "Works in the editor I already use",
+      "Can do whole tasks, not only completions",
+      "Lets me pick the model",
+      "Supports my own key or local models if I need them",
+      "Has a free tier I can test on a real project",
+      "Clear about what happens to my code",
+    ] },
+    { type: "h2", text: "How to test a tool in one afternoon" },
+    { type: "ul", items: [
+      "Pick one real bug and one real small feature from your own project.",
+      "Give the same two tasks to each tool you are considering.",
+      "Judge the result by whether you would merge the diff, not by how impressive the demo looked.",
+    ] },
+    { type: "p", text: "Where Nakka fits: it is an agent that runs as a VS Code extension, supports multiple model providers, your own keys and local models, and has a free plan with Pro priced in Indian rupees. Try the questions above against it on the [free plan](/free-ai-coding-assistant)." },
+  ],
+  related: ["/alternatives/cursor", "/alternatives/github-copilot", "/blog/choosing-an-ai-model-for-coding"],
+};

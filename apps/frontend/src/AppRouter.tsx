@@ -20,6 +20,11 @@ import AuthModalProvider from "./context/AuthModalProvider";
 import SsoComplete from "./pages/sso/SsoComplete";
 import Privacy from "./pages/legal/Privacy";
 import Terms from "./pages/legal/Terms";
+import LandingPage from "./pages/landing/LandingPage";
+import BlogIndex from "./pages/blog/BlogIndex";
+import BlogCategory from "./pages/blog/BlogCategory";
+import BlogPost from "./pages/blog/BlogPost";
+import { LANDING_PAGES } from "./content/landing";
 import ClerkSetup, { CLERK_PUBLISHABLE_KEY } from "./context/ClerkSetup";
 
 // Signed-in and admin pages load on demand, so the landing page stays light.
@@ -63,6 +68,13 @@ export default function AppRouter() {
             <Route element={<SiteLayout />}>
               <Route path="privacy" element={<Privacy />} />
               <Route path="terms" element={<Terms />} />
+              {/* Keyword pages and blog: public for everyone, like the legal pages. */}
+              {LANDING_PAGES.map((page) => (
+                <Route key={page.path} path={page.path.slice(1)} element={<LandingPage />} />
+              ))}
+              <Route path="blog" element={<BlogIndex />} />
+              <Route path="blog/category/:slug" element={<BlogCategory />} />
+              <Route path="blog/:slug" element={<BlogPost />} />
             </Route>
 
             {/* Signed-in app: its own sidebar and top bar. */}

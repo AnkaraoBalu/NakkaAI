@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { styles } from "./Footer.style";
 
 const links = [
+  { label: "Blog", to: "/blog" },
   { label: "Privacy Policy", to: "/privacy" },
   { label: "Terms of Service", to: "/terms" },
 ];

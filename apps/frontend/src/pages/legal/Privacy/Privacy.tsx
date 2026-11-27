@@ -4,11 +4,15 @@ import {
   LEGAL_ENTITY,
   SITE_URL,
 } from "../../../constants/legal";
+import { PAGES } from "../../../seo/pages";
 import LegalPage, { Section, legalStyles as s } from "../LegalPage";
 
 export default function Privacy() {
   return (
-    <LegalPage title="Privacy Policy">
+    <LegalPage
+      title="Privacy Policy"
+      page={PAGES.privacy}
+    >
       <p>
         This policy explains what {LEGAL_ENTITY} ("Nakka", "we", "us") collects
         when you use the website at {SITE_URL} and the Nakka extension for VS

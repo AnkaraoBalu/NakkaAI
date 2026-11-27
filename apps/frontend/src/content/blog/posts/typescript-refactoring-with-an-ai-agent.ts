@@ -1,0 +1,46 @@
+import type { BlogPost } from "../../types";
+
+export const typescriptRefactor: BlogPost = {
+  slug: "typescript-refactoring-with-an-ai-agent",
+  title: "Refactoring TypeScript with an AI Agent: Callbacks to async/await, Step by Step",
+  description:
+    "A concrete walkthrough of refactoring a callback-based TypeScript module to async/await with an AI coding agent, including tests first, small steps and how to review the diff.",
+  category: "programming",
+  author: "Nakka Team",
+  published: "2026-11-28",
+  blocks: [
+    { type: "p", text: "Refactoring is the kind of work an AI agent does well, and also the kind where careless use causes damage. The code already works, so a mistake is not a crash on day one. It is a subtle change in behaviour that appears two weeks later." },
+    { type: "p", text: "This walkthrough refactors a small callback-based TypeScript module to async/await. The same method works for most mechanical refactors: tests first, small steps, review every diff." },
+    { type: "h2", text: "The starting code" },
+    { type: "code", text: "// users.ts\nimport { db } from \"./db\";\n\nexport function getUserEmail(id: string, cb: (err: Error | null, email?: string) => void) {\n  db.query(\"SELECT email FROM users WHERE id = ?\", [id], (err, rows) => {\n    if (err) return cb(err);\n    if (!rows.length) return cb(new Error(\"User not found\"));\n    cb(null, rows[0].email);\n  });\n}" },
+    { type: "h2", text: "Step 1: Pin the current behaviour with tests" },
+    { type: "p", text: "Never refactor untested code without first capturing what it does. Ask the agent to write tests for the current behaviour, including the error paths." },
+    { type: "code", text: "Write tests for getUserEmail that cover: user found, user not found,\nand a database error. Test the current callback behaviour exactly.\nDo not change users.ts. Run the tests." },
+    { type: "p", text: "All tests should pass against the old code. If one fails, you have learned something about the code before touching it." },
+    { type: "h2", text: "Step 2: Ask for a plan, not code" },
+    { type: "code", text: "I want to convert getUserEmail to async/await returning a Promise.\nFind every caller first. List them and describe what each one\nwould need to change. Don't edit anything yet." },
+    { type: "p", text: "The caller list is the real risk of this refactor. A function with 40 callers is a very different job from one with 3. Decide with the list in front of you whether to convert everything at once or keep a temporary wrapper." },
+    { type: "h2", text: "Step 3: Convert the function" },
+    { type: "code", text: "export async function getUserEmail(id: string): Promise<string> {\n  const rows = await db.query(\"SELECT email FROM users WHERE id = ?\", [id]);\n  if (!rows.length) throw new Error(\"User not found\");\n  return rows[0].email;\n}" },
+    { type: "p", text: "Notice what changed: errors are now thrown instead of passed to a callback, and a database error rejects the promise automatically. Update the tests to match — `await expect(...).rejects.toThrow(...)` — and keep the same three scenarios so behaviour is preserved." },
+    { type: "h2", text: "Step 4: Update callers one at a time" },
+    { type: "p", text: "Ask the agent to update callers in small batches, running the tests between each batch. Small diffs are easier to review, and when something breaks you know which change caused it." },
+    { type: "ul", items: [
+      "Each caller that used `cb(err)` now needs a `try/catch` or a `.catch()`.",
+      "Watch for callers that ignored errors before. They now produce unhandled promise rejections.",
+      "Watch for code that relied on the callback being called later. Behaviour around timing can change.",
+    ] },
+    { type: "h2", text: "Step 5: Review the whole diff yourself" },
+    { type: "p", text: "Run the full test suite, the type checker and the linter. Then read the complete diff. Look specifically for removed error handling, changed return types, and anywhere the agent \"simplified\" something you did not ask to change." },
+    { type: "code", text: "tsc --noEmit\nnpm test\ngit diff --stat" },
+    { type: "h2", text: "Rules that keep refactors safe" },
+    { type: "ul", items: [
+      "Tests first. A refactor without tests is a rewrite with hope.",
+      "One kind of change per commit: do not mix refactoring with new features.",
+      "Ask the agent to say what it will not change, and hold it to that.",
+      "Keep the diff small enough that you really read it.",
+    ] },
+    { type: "p", text: "More on handing larger tasks to an agent: [AI code generation](/ai-code-generator). If a refactor breaks something, the workflow in [debugging with an AI agent](/blog/debugging-with-an-ai-agent) applies." },
+  ],
+  related: ["/ai-code-generator", "/blog/debugging-with-an-ai-agent", "/blog/how-to-understand-a-new-codebase-with-ai"],
+};

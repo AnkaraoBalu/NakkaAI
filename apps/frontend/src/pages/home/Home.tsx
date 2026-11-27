@@ -3,6 +3,8 @@ import { useLocation } from "react-router-dom";
 import HeroSection from "./components/HeroSection";
 import EditorDemo from "./components/EditorDemo";
 import PricingSection from "./components/PricingSection";
+import { setPageMeta } from "../../seo/pageMeta";
+import { PAGES } from "../../seo/pages";
 
 export default function Home() {
   // The hero's "Try prompting" pills fill the demo agent's input.
@@ -11,6 +13,10 @@ export default function Home() {
 
   // /product and /pricing are the same page; /pricing scrolls to its section.
   const { pathname } = useLocation();
+  // Both URLs show this page, so both point search engines at /product.
+  useEffect(() => {
+    setPageMeta(PAGES.product);
+  }, []);
   useEffect(() => {
     if (pathname === "/pricing") {
       document

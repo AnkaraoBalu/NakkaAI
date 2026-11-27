@@ -1,0 +1,22 @@
+# One URL per page for search engines (Cloudflare Pages). /product is the home page.
+/              /product   301
+/product/      /product   301
+/code          /product   301
+/code.html     /product   301
+
+# Keywords with the same search intent share one page.
+/ai-coding-assistant     /product     301
+/vscode-ai-extension     /product     301
+/integrations/ollama     /local-ai    301
+
+# dist/404.html makes unknown URLs return a real 404, which turns off Cloudflare's
+# "serve index.html for everything" fallback. The signed-in app's routes are
+# rendered in the browser, so send them the app shell (dist/app.html, a copy of
+# index.html written by scripts/prerender.mjs; /index.html itself 308s to /).
+/dashboard         /app          200
+/dashboard/*       /app          200
+/admin             /app          200
+/admin/*           /app          200
+/auth              /app          200
+/sso-callback      /app          200
+/sso-callback/*    /app          200

@@ -53,3 +53,18 @@
 .animate-auth-panel {
   animation: auth-panel-in 240ms ease-out both;
 }
+
+/* Marketing pages (landing, blog): content eases in. */
+@keyframes content-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-content-in {
+  animation: content-in 420ms ease-out both;
+}

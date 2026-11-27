@@ -1,0 +1,18 @@
+export const styles = {
+  root: "animate-content-in relative mx-auto flex w-full max-w-3xl flex-col gap-space-lg py-space-lg",
+  glow: "pointer-events-none absolute -top-12 left-1/2 -z-10 h-[340px] w-[840px] max-w-full -translate-x-1/2 bg-gradient-to-b from-primary-fixed/30 via-secondary-fixed/20 to-transparent blur-3xl",
+  hero: "flex flex-col items-center gap-space-sm text-center",
+  eyebrow: "inline-flex items-center gap-1 rounded-full bg-surface-container-lowest px-space-md py-1 font-label-md text-label-md text-primary shadow-sm",
+  title: "max-w-3xl font-display-xl text-headline-lg sm:text-display-xl text-on-surface tracking-tight",
+  intro: "max-w-2xl font-body-lg text-body-lg leading-relaxed text-on-surface-variant",
+  actions: "mt-space-xs flex w-full flex-col items-center justify-center gap-space-sm sm:w-auto sm:flex-row",
+  primary: "inline-flex w-full items-center justify-center gap-space-xs rounded-full bg-inverse-surface px-space-lg py-3 font-label-md text-label-md text-inverse-on-surface shadow-[0_4px_16px_rgba(23,27,38,0.14)] transition-all hover:bg-on-surface sm:w-auto",
+  secondary: "inline-flex w-full items-center justify-center gap-space-xs rounded-full bg-surface-container-lowest/80 px-space-lg py-3 font-label-md text-label-md text-on-surface shadow-sm backdrop-blur-md transition-all hover:bg-surface-container-low sm:w-auto",
+  section: "flex flex-col gap-space-md rounded-2xl bg-surface-container-lowest/80 p-space-lg shadow-[0_8px_32px_rgba(23,27,38,0.03)] backdrop-blur-xl",
+  faqTitle: "font-headline-md text-headline-md text-on-surface font-semibold tracking-tight",
+  faq: "flex flex-col gap-space-sm",
+  faqItem: "group rounded-2xl bg-surface-container-lowest/80 shadow-sm backdrop-blur-xl transition-shadow open:shadow-md",
+  question: "flex cursor-pointer list-none items-center justify-between gap-space-md p-space-md font-body-md text-body-md font-semibold text-on-surface [&::-webkit-details-marker]:hidden",
+  chevron: "material-symbols-outlined text-[20px] text-outline transition-transform duration-200 group-open:rotate-180",
+  answer: "px-space-md pb-space-md font-body-md text-body-md leading-relaxed text-on-surface-variant",
+};

@@ -1,0 +1,18 @@
+export const styles = {
+  root: "flex flex-col gap-space-md font-body-md text-body-md text-on-surface-variant leading-relaxed",
+  h2: "mt-space-xs scroll-mt-28 font-headline-md text-headline-md text-on-surface font-semibold tracking-tight",
+  h3: "mt-space-xs font-body-md text-body-md text-on-surface font-semibold",
+  list: "flex flex-col gap-2.5",
+  item: "flex items-start gap-2.5",
+  check: "material-symbols-outlined mt-0.5 text-[18px] text-primary",
+  dot: "mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60",
+  code: "overflow-x-auto rounded-xl bg-inverse-surface p-space-md font-code-inline text-code-inline text-inverse-on-surface",
+  strong: "text-on-surface font-semibold",
+  link: "text-primary underline decoration-primary/30 underline-offset-2 hover:decoration-primary",
+  tableWrap: "overflow-x-auto rounded-xl bg-surface-container-lowest/80 shadow-sm",
+  table: "w-full min-w-[480px] border-collapse text-left font-body-sm text-body-sm",
+  th: "bg-surface-container-low px-space-md py-space-sm font-semibold text-on-surface",
+  thFirst: "bg-surface-container-low px-space-md py-space-sm font-semibold text-outline",
+  td: "border-t border-outline-variant/40 px-space-md py-space-sm align-top",
+  tdFirst: "border-t border-outline-variant/40 px-space-md py-space-sm align-top font-semibold text-on-surface",
+};
